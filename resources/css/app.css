@@ -1,3 +1,151 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* resources/css/app.css */
+
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/600.css';
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+
+@import 'tailwindcss';
+
+/* ── Design Tokens ─────────────────────────────────────── */
+:root {
+    /* Canvas & Surface */
+    --bg-canvas:   #F7F8FA;
+    --bg-surface:  #FFFFFF;
+    --bg-elevated: #FFFFFF;
+
+    /* Accent (default: indigo-blue) — diubah via JS/Theme Customizer */
+    --accent-50:   #EEF2FF;
+    --accent-100:  #E0E7FF;
+    --accent-200:  #C7D2FE;
+    --accent-400:  #818CF8;
+    --accent-500:  #6366F1;
+    --accent-600:  #4F46E5;
+    --accent-700:  #4338CA;
+
+    /* Text */
+    --text-primary:   #111827;
+    --text-secondary: #6B7280;
+    --text-muted:     #9CA3AF;
+    --text-inverse:   #FFFFFF;
+
+    /* Border */
+    --border-default: #E5E7EB;
+    --border-subtle:  #F3F4F6;
+
+    /* Status */
+    --status-draft:    #9CA3AF;
+    --status-pending:  #3B82F6;
+    --status-revisi:   #F59E0B;
+    --status-approved: #10B981;
+    --status-rejected: #EF4444;
+
+    /* Sidebar */
+    --sidebar-width:          240px;
+    --sidebar-collapsed-width: 0px;
+
+    /* Font */
+    --font-family: 'Poppins', sans-serif;
+    --font-size-base: 14px;
+
+    /* Radius */
+    --radius-sheet: 1.5rem; /* 24px */
+}
+
+/* ── Dark Mode ─────────────────────────────────────────── */
+[data-theme="dark"] {
+    --bg-canvas:   #0F1117;
+    --bg-surface:  #1A1D27;
+    --bg-elevated: #21242F;
+    --text-primary:   #F9FAFB;
+    --text-secondary: #9CA3AF;
+    --text-muted:     #6B7280;
+    --border-default: #2D3140;
+    --border-subtle:  #1E2130;
+}
+
+/* ── High Contrast Mode ────────────────────────────────── */
+[data-theme="contrast"] {
+    --bg-canvas:   #000000;
+    --bg-surface:  #FFFFFF;
+    --text-primary:   #000000;
+    --text-secondary: #1A1A1A;
+    --border-default: #000000;
+    --accent-500:  #0000EE;
+    --accent-600:  #0000CC;
+}
+
+/* ── Glass Mode ────────────────────────────────────────── */
+[data-theme="glass"] {
+    --bg-canvas:   rgba(247, 248, 250, 0.6);
+    --bg-surface:  rgba(255, 255, 255, 0.75);
+}
+[data-theme="glass"] body {
+    backdrop-filter: blur(20px);
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    font-size: var(--font-size-base);
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Accent Color Variants ─────────────────────────────── */
+[data-accent="blue"] {
+    --accent-500: #3B82F6; --accent-600: #2563EB; --accent-700: #1D4ED8;
+    --accent-100: #DBEAFE; --accent-50:  #EFF6FF;
+}
+[data-accent="indigo"] {
+    --accent-500: #6366F1; --accent-600: #4F46E5; --accent-700: #4338CA;
+    --accent-100: #E0E7FF; --accent-50:  #EEF2FF;
+}
+[data-accent="violet"] {
+    --accent-500: #8B5CF6; --accent-600: #7C3AED; --accent-700: #6D28D9;
+    --accent-100: #EDE9FE; --accent-50:  #F5F3FF;
+}
+[data-accent="emerald"] {
+    --accent-500: #10B981; --accent-600: #059669; --accent-700: #047857;
+    --accent-100: #D1FAE5; --accent-50:  #ECFDF5;
+}
+[data-accent="rose"] {
+    --accent-500: #F43F5E; --accent-600: #E11D48; --accent-700: #BE123C;
+    --accent-100: #FFE4E6; --accent-50:  #FFF1F2;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+.scrollbar-thin::-webkit-scrollbar { width: 4px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--border-default);
+    border-radius: 2px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ── Sheet animation ───────────────────────────────────── */
+.sheet-enter {
+    animation: sheetIn 0.2s ease-out;
+}
+@keyframes sheetIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
